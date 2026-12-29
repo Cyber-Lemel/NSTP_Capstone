@@ -1,0 +1,61 @@
+services:
+  # Laravel PHP-FPM Application Container
+  app:
+    build:
+      context: .
+      target: app
+    container_name: clsu-nstp-app
+    working_dir: /var/www/html
+    environment:
+      APP_NAME: "CLSU NSTP System"
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8080
+    volumes:
+      - ./storage:/var/www/html/storage
+    restart: unless-stopped
+
+  # Nginx Web Server serving Laravel + compiled React/Tailwind assets (http://localhost:8080)
+  nginx:
+    build:
+      context: .
+      target: web
+    container_name: clsu-nstp-nginx
+    ports:
+      - "8080:80"
+    depends_on:
+      - app
+    restart: unless-stopped
+
+  # Optional Live-Reload Vite Dev Container (run with: docker compose --profile dev up)
+  vite:
+    profiles: ["dev"]
+    image: node:22-alpine
+    container_name: clsu-nstp-vite
+    working_dir: /app
+    command: sh -c "npm install && npm run dev"
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+
+  # Future Database Container (uncomment when ready for backend database integration)
+  # db:
+  #   image: mysql:8.4
+  #   container_name: clsu-nstp-db
+  #   environment:
+  #     MYSQL_DATABASE: clsu_nstp
+  #     MYSQL_USER: nstp_user
+  #     MYSQL_PASSWORD: secret
+  #     MYSQL_ROOT_PASSWORD: root
+  #   ports:
+  #     - "3306:3306"
+  #   volumes:
+  #     - db_data:/var/lib/mysql
+  #   restart: unless-stopped
+
+# volumes:
+#   db_data:

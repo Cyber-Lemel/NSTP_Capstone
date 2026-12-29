@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+@source "../../storage/framework/views/*.php";
+@source "../views/**/*.blade.php";
+@source "../js/**/*.{js,jsx}";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-clsu-900: #04301c;
+  --color-clsu-800: #064a2b;
+  --color-clsu-700: #0a6b3c;
+  --color-clsu-50: #eaf4ee;
+  --color-clsu-gold: #f2b705;
+  --color-clsu-gold-soft: #ffd75e;
+  --color-surface: #f7f8f6;
+  --color-card: #ffffff;
+  --color-ink: #1c2b23;
+  --color-muted: #5b6b62;
+  --color-line: #e3e9e5;
+}
+
+@layer base {
+  :root {
+    --clsu-green-901: #04301c;
+    --clsu-green-800: #064a2b;
+    --clsu-green-700: #0a6b3c;
+    --clsu-green-50: #eaf4ee;
+    --clsu-gold: #f2b705;
+    --clsu-gold-soft: #ffd75e;
+    --page-bg: #f7f8f6;
+    --page-card: #ffffff;
+    --page-text: #1c2b23;
+    --page-muted: #5b6b62;
+    --page-border: #e3e9e5;
+    --sidebar-w: 17rem;
+
+    color: var(--page-text);
+    background-color: var(--page-bg);
+    font-family: var(--font-sans);
+    font-synthesis: none;
+    scrollbar-gutter: stable;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #c5d1ca transparent;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100dvh;
+    margin: 0;
+    background-color: var(--page-bg);
+    color: var(--page-text);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #0a6b3c;
+    outline-offset: 2px;
+  }
+}
+
+/* Visually hidden & accessible skip link */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  border-radius: 0.625rem;
+  background: var(--clsu-gold-soft);
+  color: var(--clsu-green-900);
+  padding: 0.625rem 1rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+  box-shadow: 0 10px 25px rgba(4, 48, 28, 0.25);
+  outline: 2px solid var(--clsu-green-900);
+}
+
+/* Sidebar contrast focus ring */
+.sidebar-surface :is(a, button, select):focus-visible {
+  outline: 2px solid var(--clsu-gold-soft);
+  outline-offset: 2px;
+}
+
+/* CLSU institutional gradients */
+.clsu-hero-gradient {
+  background:
+    radial-gradient(circle at 82% 12%, rgba(255, 215, 94, 0.28) 0%, transparent 40%),
+    linear-gradient(125deg, #04301c 0%, #0a6b3c 68%, #064a2b 100%);
+  box-shadow: 0 12px 26px rgba(4, 48, 28, 0.18);
+}
+
+.clsu-brand-emblem {
+  background: linear-gradient(145deg, #ffd75e, #f2b705);
+  box-shadow: 0 7px 16px rgba(242, 183, 5, 0.24);
+}
+
+.clsu-btn-primary {
+  background: linear-gradient(135deg, #04301c, #0a6b3c);
+  border: 1px solid #04301c;
+  color: #ffffff;
+  box-shadow: 0 5px 14px rgba(4, 48, 28, 0.2);
+}
+
+.clsu-btn-primary:hover:not(:disabled) {
+  box-shadow: 0 8px 19px rgba(4, 48, 28, 0.28);
+  transform: translateY(-1px);
+}
+
+/* Top-layer native <dialog> navigation drawer for mobile/tablet */
+dialog.nav-drawer-dialog {
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+dialog.nav-drawer-dialog::backdrop {
+  background: rgba(4, 24, 15, 0.56);
+  backdrop-filter: blur(2px);
+}
+
+dialog.nav-drawer-dialog[open] .nav-drawer-sheet {
+  animation: drawer-slide-in 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Native <dialog> modal */
+dialog.clsu-modal {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--page-border);
+  border-radius: 1rem;
+  background: var(--page-card);
+  color: var(--page-text);
+  box-shadow: 0 30px 70px rgba(4, 48, 28, 0.24);
+  max-height: calc(100dvh - 2rem);
+  max-width: calc(100% - 2rem);
+}
+
+dialog.clsu-modal::backdrop {
+  background: rgba(4, 24, 15, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+/* Responsive data table scroll wrapper with sticky headers */
+.table-scroll-region {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  overscroll-behavior-x: contain;
+}
+
+.table-scroll-region table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.table-scroll-region thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+
+@keyframes drawer-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toast-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-toast {
+  animation: toast-rise 0.22s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
