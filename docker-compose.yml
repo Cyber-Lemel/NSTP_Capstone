@@ -1,3 +1,4 @@
+
 services:
   # Laravel PHP-FPM Application Container
   app:
@@ -6,6 +7,8 @@ services:
       target: app
     container_name: clsu-nstp-app
     working_dir: /var/www/html
+    env_file:
+      - .env
     environment:
       APP_NAME: "CLSU NSTP System"
       APP_ENV: local
@@ -13,9 +16,11 @@ services:
       APP_URL: http://localhost:8080
     volumes:
       - ./storage:/var/www/html/storage
+    depends_on:
+      - db
     restart: unless-stopped
 
-  # Nginx Web Server serving Laravel + compiled React/Tailwind assets (http://localhost:8080)
+  # Nginx Web Server
   nginx:
     build:
       context: .
@@ -27,7 +32,7 @@ services:
       - app
     restart: unless-stopped
 
-  # Optional Live-Reload Vite Dev Container (run with: docker compose --profile dev up)
+  # Vite Development Server
   vite:
     profiles: ["dev"]
     image: node:22-alpine
@@ -42,20 +47,33 @@ services:
     environment:
       CHOKIDAR_USEPOLLING: "true"
 
-  # Future Database Container (uncomment when ready for backend database integration)
-  # db:
-  #   image: mysql:8.4
-  #   container_name: clsu-nstp-db
-  #   environment:
-  #     MYSQL_DATABASE: clsu_nstp
-  #     MYSQL_USER: nstp_user
-  #     MYSQL_PASSWORD: secret
-  #     MYSQL_ROOT_PASSWORD: root
-  #   ports:
-  #     - "3306:3306"
-  #   volumes:
-  #     - db_data:/var/lib/mysql
-  #   restart: unless-stopped
+  # MySQL Database
+  db:
+    image: mysql:8.4
+    container_name: clsu-nstp-db
+    environment:
+      MYSQL_DATABASE: clsu_nstp
+      MYSQL_USER: nstp_user
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    restart: unless-stopped
 
-# volumes:
-#   db_data:
+  # phpMyAdmin Database Navigation
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: clsu-nstp-phpmyadmin
+    depends_on:
+      - db
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+    ports:
+      - "8081:80"
+    restart: unless-stopped
+
+volumes:
+  db_data:
